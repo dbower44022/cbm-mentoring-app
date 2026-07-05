@@ -41,9 +41,11 @@ test("login → home → navigate → preview → pop-out → logout", async ({
   ).toBeVisible();
 
   // Navigate: the healthy pin opens its panel (placeholder content today —
-  // grids land with PI-003; the navigation itself is what this asserts).
+  // PI-003 landed the real grid: navigation now opens the Mentors grid panel
+  // (region + action toolbar), replacing the pre-grid placeholder.
   await page.getByRole("button", { name: "Active Mentors" }).click();
-  await expect(page.getByText("Panel “mentors” is open")).toBeVisible();
+  await expect(page.getByRole("region", { name: "Mentors" })).toBeVisible();
+  await expect(page.getByRole("toolbar", { name: "Grid actions" })).toBeVisible();
 
   // Preview: the record window route renders the read-optimized preview.
   const recordId = await seededRecordId(request);
@@ -145,7 +147,7 @@ test("urgent banner and admin-message acknowledgment", async ({ page, request })
     { ...session, loginName: LOGIN },
   );
   await page.goto("/panel/mentors");
-  await expect(page.getByText("Panel “mentors” is open")).toBeVisible();
+  await expect(page.getByRole("region", { name: "Mentors" })).toBeVisible();
 
   // The urgent banner banners across panels until read; opening it is the
   // read, and the acknowledgment is its own explicit click.
