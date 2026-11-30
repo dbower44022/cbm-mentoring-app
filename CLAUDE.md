@@ -13,6 +13,23 @@ ENG-004) and are read from there.
 > here. The old text is in git history; `docs/` and `prompts/` are historical
 > working artifacts of the engagement, not app documentation.
 
+## Where this repository lives
+
+The working folder is in Dropbox; **git's database is not**. It lives at
+`~/.gitstore/cbm-mentoring-app.git`, and the `.git` in this folder is a one-line pointer
+file, not a directory. Documents and screenshots reach the other machine through
+Dropbox with no commit; code is still committed and pushed as normal. Adopted
+11-29-26, after a Dropbox sync corrupted the databases of several repositories —
+one of them silently, for four months.
+
+- Feature branches go in a worktree under `~/work`, **never inside Dropbox**.
+- Before starting work here, run
+  `~/Dropbox/Projects/dev-environment/scripts/project-doctor.sh ~/Dropbox/Projects/cbm-mentoring-app`
+- Never move a `.git` directory back inside Dropbox, and never mark anything
+  Dropbox-ignored that cannot be regenerated.
+- The arrangement in full, and what the failures cost:
+  `~/Dropbox/Projects/dev-environment/REPO-SETUP.md` and `INCIDENTS.md`.
+
 ## What this is
 
 The CBM Mentoring Application: a mentor-facing web app over the CBM CRM
